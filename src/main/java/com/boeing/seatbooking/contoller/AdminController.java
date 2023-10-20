@@ -2,38 +2,56 @@ package com.boeing.seatbooking.contoller;
 
 import com.boeing.seatbooking.Entity.Admin;
 import com.boeing.seatbooking.service.AdminService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.MissingResourceException;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/admins")
 public class AdminController {
 
-    @Autowired
+
     private AdminService adminService;
 
+    public AdminController(AdminService adminService) { this.adminService = adminService; }
+
+    // Get all employees
+    @GetMapping
+    public List<Admin> getAllEmployees() {
+        return this.adminService.getAll();
+    }
     // Get admin by ID
     @GetMapping("/{id}")
-    public Admin getAdminById(@PathVariable int id) {
-        return adminService.getAdminById(id);
+    public Optional<Admin> getAdminById(@PathVariable int id) {
+        return this.adminService.getById(id);
     }
 
     // Create new admin
-    @PostMapping("/")
-    public void createAdmin(@RequestBody Admin admin) {
-        adminService.saveAdmin(admin);
+    @PostMapping("/add")
+    public Admin createAdmin(@RequestBody Admin admin) {
+        return this.adminService.saveAdmin(admin);
     }
 
     // Update admin
     @PutMapping("/{id}")
-    public void updateAdmin(@PathVariable int id, @RequestBody Admin admin) {
-        admin.setAdminId(id);
-        adminService.updateAdmin(admin);
+    public ResponseEntity<Admin> updateAdmin(@PathVariable int id, @RequestBody Admin admin ) {
+        try {
+            return this.adminService.updateAdmin(id,admin);}
+        catch (MissingResourceException e){
+            return ResponseEntity.notFound().build();
+        }
     }
 
     // Delete admin by ID
     @DeleteMapping("/{id}")
-    public void deleteAdmin(@PathVariable int id) {
-        adminService.deleteAdminById(id);
+    public ResponseEntity<Admin> deleteAdmin(@PathVariable int id) {
+        try{
+            return this.adminService.deleteAdmin(id);}
+        catch(MissingResourceException e){
+            return ResponseEntity.notFound().build();
+        }
     }
 }

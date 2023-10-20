@@ -2,33 +2,77 @@ package com.boeing.seatbooking.service;
 
 
 import com.boeing.seatbooking.Entity.Admin;
+import com.boeing.seatbooking.Entity.Employee;
 import com.boeing.seatbooking.Repository.AdminRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.MissingResourceException;
+import java.util.Optional;
 
 @Service
 public class AdminService {
 
-    @Autowired
+
     private AdminRepository adminRepository;
 
+    public AdminService(AdminRepository adminRepository) {
+        this.adminRepository = adminRepository;
+    }
+
+    public List<Admin> getAll() {
+        return this.adminRepository.findAll();
+    }
+
+
     // Get admin by ID
-    public Admin getAdminById(int id) {
-        return adminRepository.findById(id).orElse(null);
+    public Optional<Admin> getById(Integer id) {
+        return this.adminRepository.findById(id);
     }
 
     // Save admin
-    public void saveAdmin(Admin admin) {
-        adminRepository.save(admin);
+    public Admin saveAdmin(Admin admin) {
+        return this.adminRepository.save(admin);
     }
 
     // Update admin
-    public void updateAdmin(Admin admin) {
-        adminRepository.save(admin);
-    }
+
+
 
     // Delete admin by ID
-    public void deleteAdminById(int id) {
-        adminRepository.deleteById(id);
+
+
+    public ResponseEntity<Admin> updateAdmin(int id, Admin admin) {
+        Optional<Admin> exist=this.adminRepository.findById(id);
+        if (exist.isPresent()){
+            Admin toUpdate=exist.get();
+            toUpdate.setAdminId(admin.getAdminId());
+            toUpdate.setAdminPassword(admin.getAdminPassword());
+
+            return ResponseEntity.ok(this.adminRepository.save(toUpdate));
+        }
+        else
+        {
+            throw new MissingResourceException("abcd", Admin.class.getName(),"Id");
+        }
+
     }
+
+    public ResponseEntity<Admin> deleteAdmin(int id) {
+        Optional<Admin> exist = this.adminRepository.findById(id);
+        if (exist.isPresent()) {
+            Admin toUpdate = exist.get();
+            this.adminRepository.delete(toUpdate);
+            return ResponseEntity.noContent().build();
+        } else {
+            throw new MissingResourceException("abcd", Admin.class.getName(), "Id");
+        }
+    }
+
+
 }
+
+
+
+
