@@ -10,8 +10,8 @@ import java.util.MissingResourceException;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/booking")
- class BookingController {
+@RequestMapping("/bookings")
+ public class BookingController {
 
     private BookingService bookingService;
 
@@ -23,8 +23,8 @@ import java.util.Optional;
    public List<Booking> getAllBookings() { return this.bookingService.getAll();}
     // Get booking by ID
     @GetMapping("/{id}")
-    public Optional<Booking> getBookingById(@PathVariable Integer id) {
-        return this.bookingService.getBookingById(id);
+    public Optional<Booking> getBookingById(@PathVariable int id) {
+        return this.bookingService.getById(id);
     }
 
     // Create new booking

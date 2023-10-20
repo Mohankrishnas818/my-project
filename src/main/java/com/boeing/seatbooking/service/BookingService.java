@@ -23,7 +23,7 @@ public class BookingService {
         return this.bookingRepository.findAll();
 
     }
-    public Optional<Booking> getBookingById(Integer id) { return this.bookingRepository.findById(id);
+    public Optional<Booking> getById(Integer id) { return this.bookingRepository.findById(id);
     }
 
 
