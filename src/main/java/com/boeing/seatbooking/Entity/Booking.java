@@ -6,27 +6,59 @@ import javax.persistence.Column;
 
 @Entity
 public class Booking {
-    @Id
-    @Column(name = "booking_id")
-    private int bookingId;
+  @Id
+  @Column(name = "Employee_Id")
+  private int employeeId;
 
-    public int getBookingId() {
-        return bookingId;
-    }
+  @Column(name = "Seat_no")
+  private int seatno;
 
-    public void setBookingId(int bookingId) {
-        this.bookingId = bookingId;
-    }
+  @Column(name = "Tower_Name")
+  private String towerName;
 
-    public String getSeatNumber() {
-        return seatNumber;
-    }
+  @Column(name = "Floor_Name")
+  private String floorName;
 
-    public void setSeatNumber(String seatNumber) {
-        this.seatNumber = seatNumber;
-    }
+  @Column(name = "DateofBooking")
+  private String dateofBooking;
 
-    @Column(name = "seat_no")
-    private String seatNumber;
+  public int getEmployeeId() {
+    return employeeId;
+  }
 
+  public void setEmployeeId(int employeeId) {
+    this.employeeId = employeeId;
+  }
+
+  public int getSeatno() {
+    return seatno;
+  }
+
+  public void setSeatno(int seatno) {
+    this.seatno = seatno;
+  }
+
+  public String getTowerName() {
+    return towerName;
+  }
+
+  public void setTowerName(String towerName) {
+    this.towerName = towerName;
+  }
+
+  public String getFloorName() {
+    return floorName;
+  }
+
+  public void setFloorName(String floorName) {
+    this.floorName = floorName;
+  }
+
+  public String getDateofBooking() {
+    return dateofBooking;
+  }
+
+  public void setDateofBooking(String dateofBooking) {
+    this.dateofBooking = dateofBooking;
+  }
 }

@@ -2,37 +2,55 @@ package com.boeing.seatbooking.contoller;
 
 import com.boeing.seatbooking.Entity.Booking;
 import com.boeing.seatbooking.service.BookingService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RestController
-@RequestMapping("/bookings")
-public class BookingController {
+import java.util.List;
+import java.util.MissingResourceException;
+import java.util.Optional;
 
-    @Autowired
+@RestController
+@RequestMapping("/booking")
+ class BookingController {
+
     private BookingService bookingService;
 
+    public BookingController(BookingService bookingService) {
+        this.bookingService = bookingService;
+    }
+
+   @GetMapping
+   public List<Booking> getAllBookings() { return this.bookingService.getAll();}
     // Get booking by ID
     @GetMapping("/{id}")
-    public Booking getBookingById(@PathVariable int id) {
-        return bookingService.getBookingById(id);
+    public Optional<Booking> getBookingById(@PathVariable Integer id) {
+        return this.bookingService.getBookingById(id);
     }
 
     // Create new booking
-    @PostMapping("/")
-    public void createBooking(@RequestBody Booking booking) {
-        bookingService.saveBooking(booking);
+    @PostMapping("/add")
+    public Booking createBooking(@RequestBody Booking booking) {
+       return this.bookingService.saveBooking(booking);
     }
 
     // Update booking
-    @PutMapping("/")
-    public void updateBooking(@RequestBody Booking booking) {
-        bookingService.updateBooking(booking);
+    @PutMapping("/{id}")
+    public ResponseEntity<Booking> updateBooking(@PathVariable int id, @RequestBody Booking booking) {
+        try{
+            return this.bookingService.updateBooking(id,booking);}
+        catch(MissingResourceException e){
+            return ResponseEntity.notFound().build();
+        }
+
     }
 
     // Delete booking by ID
     @DeleteMapping("/{id}")
-    public void deleteBookingById(@PathVariable int id) {
-        bookingService.deleteBookingById(id);
+    public ResponseEntity<Booking> deleteBooking(@PathVariable int id) {
+     try{
+         return this.bookingService.deleteBooking(id);}
+     catch (MissingResourceException e){
+         return ResponseEntity.notFound().build();
+     }
     }
 }
