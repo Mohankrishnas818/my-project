@@ -3,6 +3,7 @@ package com.boeing.seatbooking.Entity;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Column;
+import java.util.Date;
 
 @Entity
 public class Booking {
@@ -19,8 +20,7 @@ public class Booking {
   @Column(name = "Floor_Name")
   private String floorName;
 
-  @Column(name = "DateofBooking")
-  private String dateofBooking;
+
 
   public int getEmployeeId() {
     return employeeId;
@@ -54,11 +54,5 @@ public class Booking {
     this.floorName = floorName;
   }
 
-  public String getDateofBooking() {
-    return dateofBooking;
-  }
 
-  public void setDateofBooking(String dateofBooking) {
-    this.dateofBooking = dateofBooking;
-  }
 }

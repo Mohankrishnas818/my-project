@@ -41,7 +41,7 @@ public class BookingService {
             toUpdate.setSeatno(booking.getSeatno());
             toUpdate.setFloorName(booking.getFloorName());
             toUpdate.setTowerName(booking.getTowerName());
-            toUpdate.setDateofBooking(toUpdate.getDateofBooking());
+
             return ResponseEntity.ok(this.bookingRepository.save(toUpdate));
         } else {
             throw new MissingResourceException("abcd", Booking.class.getName(), "Id");
