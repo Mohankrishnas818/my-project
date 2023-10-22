@@ -1,6 +1,7 @@
 package com.boeing.seatbooking.contoller;
 
 import com.boeing.seatbooking.Entity.Admin;
+import com.boeing.seatbooking.Entity.Employee;
 import com.boeing.seatbooking.service.AdminService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,6 +12,7 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/admins")
+@CrossOrigin(origins = "http://localhost:4200")
 public class AdminController {
 
 
@@ -35,6 +37,10 @@ public class AdminController {
         return this.adminService.saveAdmin(admin);
     }
 
+    @PostMapping("/login")
+    public ResponseEntity<Admin> LoginAdmin(@RequestBody Admin admin) {
+        return this.adminService.LoginAdmin(admin);
+    }
     // Update admin
     @PutMapping("/{id}")
     public ResponseEntity<Admin> updateAdmin(@PathVariable int id, @RequestBody Admin admin ) {

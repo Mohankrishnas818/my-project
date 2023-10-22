@@ -39,22 +39,19 @@ public class AdminService {
     // Update admin
 
 
-
     // Delete admin by ID
 
 
     public ResponseEntity<Admin> updateAdmin(int id, Admin admin) {
-        Optional<Admin> exist=this.adminRepository.findById(id);
-        if (exist.isPresent()){
-            Admin toUpdate=exist.get();
+        Optional<Admin> exist = this.adminRepository.findById(id);
+        if (exist.isPresent()) {
+            Admin toUpdate = exist.get();
             toUpdate.setAdminId(admin.getAdminId());
             toUpdate.setAdminPassword(admin.getAdminPassword());
 
             return ResponseEntity.ok(this.adminRepository.save(toUpdate));
-        }
-        else
-        {
-            throw new MissingResourceException("abcd", Admin.class.getName(),"Id");
+        } else {
+            throw new MissingResourceException("abcd", Admin.class.getName(), "Id");
         }
 
     }
@@ -68,6 +65,17 @@ public class AdminService {
         } else {
             throw new MissingResourceException("abcd", Admin.class.getName(), "Id");
         }
+    }
+
+    public ResponseEntity<Admin> LoginAdmin(Admin admin) {
+        Optional<Admin> exist = this.adminRepository.findById(admin.getAdminId());
+        if (exist.isPresent()) {
+            Admin a = exist.get();
+            if (a.getAdminPassword().equals(admin.getAdminPassword())) {
+                return ResponseEntity.ok(admin);
+            }
+        }
+        return ResponseEntity.internalServerError().build();
     }
 
 
