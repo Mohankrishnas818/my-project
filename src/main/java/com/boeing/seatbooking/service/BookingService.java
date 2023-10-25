@@ -41,6 +41,9 @@ public class BookingService {
             toUpdate.setSeatno(booking.getSeatno());
             toUpdate.setFloorName(booking.getFloorName());
             toUpdate.setTowerName(booking.getTowerName());
+            toUpdate.setBookingDate(booking.getBookingDate());
+            toUpdate.setFromTime(booking.getFromTime());
+            toUpdate.setToTime(booking.getToTime());
 
             return ResponseEntity.ok(this.bookingRepository.save(toUpdate));
         } else {
