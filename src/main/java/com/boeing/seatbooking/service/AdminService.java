@@ -68,15 +68,17 @@ public class AdminService {
         }
     }
 
-    public ResponseEntity<Admin> LoginAdmin(Admin admin) {
-        Optional<Admin> exist = this.adminRepository.findById(admin.getAdminId());
-        if (exist.isPresent()) {
+
+
+    public ResponseEntity<Admin>LoginAdmin(Admin admin) {
+        Optional<Admin> exist =this.adminRepository.findById(admin.getAdminId());
+        if(exist.isPresent()) {
             Admin a = exist.get();
-            if (a.getAdminPassword().equals(admin.getAdminPassword())) {
-                return ResponseEntity.ok(admin);
-            }
-        }
-        return ResponseEntity.internalServerError().build();
+            if(a.getAdminPassword().equals(admin.getAdminPassword())) {
+            return ResponseEntity.ok(admin);
+}
+}
+            return ResponseEntity.internalServerError().build();
     }
 
 
