@@ -3,30 +3,87 @@ package com.boeing.seatbooking.Entity;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.Column;
+import java.sql.Date;
+import java.sql.Time;
 
 @Entity
 public class Booking {
-    @Id
-    @Column(name = "booking_id")
-    private int bookingId;
+  @Id
+  @Column(name = "Employee_Id")
+  private int employeeId;
 
-    public int getBookingId() {
-        return bookingId;
-    }
+  @Column(name = "Seat_no")
+  private int seatno;
 
-    public void setBookingId(int bookingId) {
-        this.bookingId = bookingId;
-    }
+  @Column(name = "Tower_Name")
+  private String towerName;
 
-    public String getSeatNumber() {
-        return seatNumber;
-    }
+  @Column(name = "Floor_Name")
+  private String floorName;
 
-    public void setSeatNumber(String seatNumber) {
-        this.seatNumber = seatNumber;
-    }
+  @Column(name = "Booking_Date")
+  private Date bookingDate;
 
-    @Column(name = "seat_no")
-    private String seatNumber;
+  @Column(name = "From_Time")
+  private Time fromTime;
 
+  @Column(name = "To_Time")
+  private Time toTime;
+
+
+
+  public int getEmployeeId() {
+    return employeeId;
+  }
+
+  public void setEmployeeId(int employeeId) {
+    this.employeeId = employeeId;
+  }
+
+  public int getSeatno() {
+    return seatno;
+  }
+
+  public void setSeatno(int seatno) {
+    this.seatno = seatno;
+  }
+
+  public String getTowerName() {
+    return towerName;
+  }
+
+  public void setTowerName(String towerName) {
+    this.towerName = towerName;
+  }
+
+  public String getFloorName() {
+    return floorName;
+  }
+
+  public void setFloorName(String floorName) {
+    this.floorName = floorName;
+  }
+
+  public Date getBookingDate() { return bookingDate;
+  }
+
+  public void setBookingDate(Date bookingDate) {
+    this.bookingDate = bookingDate;
+  }
+
+  public Time getFromTime() {
+    return fromTime;
+  }
+
+  public void setFromTime(Time fromTime) {
+    this.fromTime = fromTime;
+  }
+
+  public Time getToTime() {
+    return toTime;
+  }
+
+  public void setToTime(Time toTime) {
+    this.toTime = toTime;
+  }
 }

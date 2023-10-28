@@ -36,10 +36,11 @@ public class AdminService {
         return this.adminRepository.save(admin);
     }
 
-    // Update admin
 
 
-    // Delete admin by ID
+
+
+
 
 
     public ResponseEntity<Admin> updateAdmin(int id, Admin admin) {
