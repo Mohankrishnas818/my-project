@@ -1,14 +1,26 @@
 package com.boeing.seatbooking.Entity;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Column;
+import net.bytebuddy.dynamic.loading.InjectionClassLoader;
+
+import javax.persistence.*;
 import java.sql.Date;
 import java.sql.Time;
 
 @Entity
 public class Booking {
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Id
+  @Column(name= "Booking_Id")
+  private int bookingId;
+
+  public int getBookingId() {
+    return bookingId;
+  }
+
+  public void setBookingId(int bookingId) {
+    this.bookingId = bookingId;
+  }
+
   @Column(name = "Employee_Id")
   private int employeeId;
 
@@ -29,7 +41,6 @@ public class Booking {
 
   @Column(name = "To_Time")
   private Time toTime;
-
 
 
   public int getEmployeeId() {

@@ -10,6 +10,10 @@ import java.util.Scanner;
 public class TowerService {
     private TowerRepository towerRepository;
 
+    public TowerService(TowerRepository towerRepository) {
+        this.towerRepository = towerRepository;
+    }
+
     public List<Tower> getAll() {
         return this.towerRepository.findAll();
     }
