@@ -19,7 +19,7 @@ import java.util.Optional;
         this.bookingService = bookingService;
     }
 
-   @GetMapping
+   @GetMapping("/getall")
    public List<Booking> getAllBookings() { return this.bookingService.getAll();}
     // Get booking by ID
     @GetMapping("/{id}")
