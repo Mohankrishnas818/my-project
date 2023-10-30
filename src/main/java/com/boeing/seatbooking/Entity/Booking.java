@@ -36,11 +36,6 @@ public class Booking {
   @Column(name = "Booking_Date")
   private Date bookingDate;
 
-  @Column(name = "From_Time")
-  private Time fromTime;
-
-  @Column(name = "To_Time")
-  private Time toTime;
 
 
   public int getEmployeeId() {
@@ -82,19 +77,5 @@ public class Booking {
     this.bookingDate = bookingDate;
   }
 
-  public Time getFromTime() {
-    return fromTime;
-  }
 
-  public void setFromTime(Time fromTime) {
-    this.fromTime = fromTime;
-  }
-
-  public Time getToTime() {
-    return toTime;
-  }
-
-  public void setToTime(Time toTime) {
-    this.toTime = toTime;
-  }
 }

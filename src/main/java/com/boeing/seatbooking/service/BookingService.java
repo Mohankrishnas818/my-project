@@ -26,10 +26,17 @@ public class BookingService {
     public Optional<Booking> getById(Integer id) { return this.bookingRepository.findById(id);
     }
 
+    public Optional<Booking> getBooking(String towerName, String floorName, int seatNo) {
+        return this.bookingRepository.findByTowerNameAndFloorNameAndSeatno(towerName, floorName, seatNo);
+    }
 
+    public Booking saveBooking(Booking booking) throws Exception{
+        var existingBooking = this.bookingRepository.findByTowerNameAndFloorNameAndSeatno(booking.getTowerName(), booking.getFloorName(), booking.getSeatno());
 
-    public Booking saveBooking(Booking booking) {
-        return this.bookingRepository.save(booking);
+        if(existingBooking.isEmpty())
+            return this.bookingRepository.save(booking);
+        else
+            throw new Exception("Booking exists");
     }
 
 
@@ -42,8 +49,6 @@ public class BookingService {
             toUpdate.setFloorName(booking.getFloorName());
             toUpdate.setTowerName(booking.getTowerName());
             toUpdate.setBookingDate(booking.getBookingDate());
-            toUpdate.setFromTime(booking.getFromTime());
-            toUpdate.setToTime(booking.getToTime());
 
             return ResponseEntity.ok(this.bookingRepository.save(toUpdate));
         } else {

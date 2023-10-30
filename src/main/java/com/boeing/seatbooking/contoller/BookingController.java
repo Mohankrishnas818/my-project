@@ -2,6 +2,7 @@ package com.boeing.seatbooking.contoller;
 
 import com.boeing.seatbooking.Entity.Booking;
 import com.boeing.seatbooking.service.BookingService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,8 +30,16 @@ import java.util.Optional;
 
     // Create new booking
     @PostMapping("/add")
-    public Booking createBooking(@RequestBody Booking booking) {
-       return this.bookingService.saveBooking(booking);
+    public ResponseEntity<?> createBooking(@RequestBody Booking booking) {
+        var existingBooking = this.bookingService.getBooking(booking.getTowerName(), booking.getFloorName(), booking.getSeatno());
+
+        try {
+            return ResponseEntity.ok(this.bookingService.saveBooking(booking));
+        }
+        catch (Exception e){
+            //return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+            return new ResponseEntity<>("Seat is already booked!", HttpStatus.BAD_REQUEST);
+        }
     }
 
     // Update booking
